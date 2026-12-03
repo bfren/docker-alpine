@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   build:
-    uses: bfren/docker/.github/workflows/build.yml@main
+    uses: bfren/docker/.github/workflows/build.yml@cache-window
     with:
       image: alpine
       folders: |
