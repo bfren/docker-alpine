@@ -86,10 +86,10 @@ Images are published to Docker Hub (`bfren/alpine`) and Quay.io (`quay.io/bfren/
 | `alpineX.Y`                   | `alpine3.24`         | You want the latest image for an Alpine version       |
 | `alpineX.Y-MAJOR`             | `alpine3.24-4`       | You want updates, but not breaking changes            |
 | `alpineX.Y-MINOR`             | `alpine3.24-4.0`     | You want fixes only - **recommended for building on** |
-| `alpineX.Y-VERSION`           | `alpine3.24-4.0.3`   | You want to pin this image exactly                    |
+| `alpineX.Y-VERSION`           | `alpine3.24-4.0.4`   | You want to pin this image exactly                    |
 | `alpineX.Y.Z`                 | `alpine3.24.4`       | You want an exact Alpine release                      |
-| `alpineX.Y.Z-VERSION`         | `alpine3.24.4-4.0.3` | You want to pin both                                  |
-| `latest`, `4`, `4.0`, `4.0.3` |                      | As above, on the newest Alpine version                |
+| `alpineX.Y.Z-VERSION`         | `alpine3.24.4-4.0.4` | You want to pin both                                  |
+| `latest`, `4`, `4.0`, `4.0.4` |                      | As above, on the newest Alpine version                |
 
 A new `MAJOR` version means a breaking change. Before moving to one, read the [changelog](CHANGELOG.md), where each breaking change is marked **Breaking**.
 
@@ -172,7 +172,7 @@ Shell scripts can run commands with a *clean* environment loaded from `/etc/bf/e
 | `bf http`    | Download files and check URLs                                                |
 | `bf image`   | Show a banner with the image name, version and Alpine version                |
 | `bf install` | Run the standard image installation (used by `bf-install`)                   |
-| `bf pkg`     | Install, remove and upgrade Alpine packages                                  |
+| `bf pkg`     | Install, remove and upgrade Alpine packages, and get installed versions      |
 | `bf string`  | Quote strings and fill `{placeholder}` templates                             |
 | `bf test`    | Discover and run the tests in `/etc/nu/scripts/tests`                        |
 | `bf tz`      | Get and set the timezone                                                     |
