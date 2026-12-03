@@ -62,7 +62,9 @@ RUN \
     # upgrade packages before bfren BusyBox is copied in, in case Alpine's busybox package is upgraded - which would
     # replace /bin/busybox with Alpine's build, which has no envdir
     # Nushell is not installed yet, so this uses apk directly rather than 'bf pkg upgrade'
-    if [ "${BF_UPGRADE_PACKAGES}" = "1" ] ; then apk upgrade --no-cache ; fi
+    if [ "${BF_UPGRADE_PACKAGES}" = "1" ] ; then \
+        apk upgrade --no-cache ; \
+    fi
 
 COPY --from=build /log /etc/bf/BUILD
 COPY --from=busybox / /bin
