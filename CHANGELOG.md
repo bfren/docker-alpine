@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.0.4] - 2026-12-03
+
+### Added
+
+- `bf pkg install --fallback-revision` (`-r`): if a package pinned to an exact Alpine build (e.g. `nginx=1.28.3-r9`) is
+  missing from an architecture's repository, the newest build of the same version (`nginx~1.28.3`) is installed
+  instead, with a warning - so one architecture whose repository is behind does not stop the build.
+- `bf pkg installed <name>` returns the installed version of a package (e.g. `1.28.3-r9`).
+
 ## [4.0.3] - 2026-11-25
 
 ### Changed
@@ -85,6 +94,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   user could set a variable such as `PATH` that root scripts then loaded.
 - **Breaking:** `bf env set` must now run as root, because only root can write to the environment store.
 
+[4.0.4]: https://github.com/bfren/docker-alpine/compare/v4.0.3...v4.0.4
 [4.0.3]: https://github.com/bfren/docker-alpine/compare/v4.0.2...v4.0.3
 [4.0.2]: https://github.com/bfren/docker-alpine/compare/v4.0.1...v4.0.2
 [4.0.1]: https://github.com/bfren/docker-alpine/compare/v4.0.0...v4.0.1
