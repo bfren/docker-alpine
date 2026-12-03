@@ -3,12 +3,6 @@
 use bf
 
 def main [] {
-    # upgrade to current versions of packages
-    if (bf env check UPGRADE_PACKAGES) {
-        bf write "Upgrading packages."
-        bf pkg upgrade
-    }
-
     # link bf-withenv for easier use in shell scripts
     bf write "Creating withenv link."
     ^ln $"/usr/bin/bf/bf-withenv" /bin/withenv

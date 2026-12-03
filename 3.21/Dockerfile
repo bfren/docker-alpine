@@ -41,18 +41,10 @@ FROM quay.io/bfren-bin/figlet:2.2.5-261125 AS figlet
 #======================================================================================================================
 
 FROM quay.io/bfren-bin/alpine:3.21.10 AS install
-COPY --from=build /log /etc/bf/BUILD
-COPY --from=busybox / /bin
-COPY --from=nushell / /
-COPY --from=figlet / /
 
 ARG BF_IMAGE
 ARG BF_PUBLISHING
 ARG BF_VERSION
-
-RUN \
-    # install busybox applets as symlinks - unlike hard links they cannot be split from /bin/busybox when layers are copied or cached
-    busybox --install -s
 
 ENV \
     # path to bf configuration - installation script requires this
@@ -65,6 +57,22 @@ ENV \
     BF_UPGRADE_PACKAGES=1 \
     # Nushell version string to check against installed verion after installation
     NU_VERSION=0.117.0
+
+RUN \
+    # upgrade packages before bfren BusyBox is copied in, in case Alpine's busybox package is upgraded - which would
+    # replace /bin/busybox with Alpine's build, which has no envdir
+    # Nushell is not installed yet, so this uses apk directly rather than 'bf pkg upgrade'
+    if [ "${BF_UPGRADE_PACKAGES}" = "1" ] ; then apk upgrade --no-cache ; fi
+
+COPY --from=build /log /etc/bf/BUILD
+COPY --from=busybox / /bin
+COPY --from=nushell / /
+COPY --from=figlet / /
+
+RUN \
+    # install busybox applets as symlinks - unlike hard links they cannot be split from /bin/busybox when layers are
+    # copied or cached
+    busybox --install -s
 
 # tests are copied with everything else so bf-install removes them from published images
 COPY ./overlay /
