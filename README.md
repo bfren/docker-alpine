@@ -34,7 +34,7 @@ my-image/
 2. Write the `Dockerfile`:
 
 ```dockerfile
-FROM quay.io/bfren/alpine:alpine3.24-4.0
+FROM quay.io/bfren/alpine:alpine3.25-4.1
 
 ARG BF_IMAGE=my-image
 ARG BF_VERSION=1.0.0
@@ -68,7 +68,7 @@ Inside the container, `bf image` shows the image name and version.
 
 ## Features
 
-* 🐧 Alpine 3.20 to 3.24 - choose with the image tag
+* 🐧 Alpine 3.20 to 3.25 - choose with the image tag
 * 🐚 Nushell, with the `bf` module loaded in every shell
 * 🧱 `bf-install` - one standard build step for every image
 * 🌍 Container environment saved at start-up and available to every script
@@ -83,18 +83,19 @@ Images are published to Docker Hub (`bfren/alpine`) and Quay.io (`quay.io/bfren/
 
 | Tag                           | Example              | Use when                                              |
 | ----------------------------- | -------------------- | ----------------------------------------------------- |
-| `alpineX.Y`                   | `alpine3.24`         | You want the latest image for an Alpine version       |
-| `alpineX.Y-MAJOR`             | `alpine3.24-4`       | You want updates, but not breaking changes            |
-| `alpineX.Y-MINOR`             | `alpine3.24-4.0`     | You want fixes only - **recommended for building on** |
-| `alpineX.Y-VERSION`           | `alpine3.24-4.0.5`   | You want to pin this image exactly                    |
-| `alpineX.Y.Z`                 | `alpine3.24.4`       | You want an exact Alpine release                      |
-| `alpineX.Y.Z-VERSION`         | `alpine3.24.4-4.0.5` | You want to pin both                                  |
-| `latest`, `4`, `4.0`, `4.0.5` |                      | As above, on the newest Alpine version                |
+| `alpineX.Y`                   | `alpine3.25`         | You want the latest image for an Alpine version       |
+| `alpineX.Y-MAJOR`             | `alpine3.25-4`       | You want updates, but not breaking changes            |
+| `alpineX.Y-MINOR`             | `alpine3.25-4.1`     | You want fixes only - **recommended for building on** |
+| `alpineX.Y-VERSION`           | `alpine3.25-4.1.0`   | You want to pin this image exactly                    |
+| `alpineX.Y.Z`                 | `alpine3.25.0`       | You want an exact Alpine release                      |
+| `alpineX.Y.Z-VERSION`         | `alpine3.25.0-4.1.0` | You want to pin both                                  |
+| `latest`, `4`, `4.1`, `4.1.0` |                      | As above, on the newest Alpine version                |
 
 A new `MAJOR` version means a breaking change. Before moving to one, read the [changelog](CHANGELOG.md), where each breaking change is marked **Breaking**.
 
 | Alpine | Security support ends |
 | ------ | --------------------- |
+| 3.25   | 2028-11-01            |
 | 3.24   | 2028-06-01            |
 | 3.23   | 2027-11-01            |
 | 3.22   | 2027-05-01            |
