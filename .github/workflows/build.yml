@@ -37,7 +37,7 @@ jobs:
         alpine${FOLDER}-${VERSION}
         alpine${ALPINE_REVISION}
         alpine${ALPINE_REVISION}-${VERSION}
-      default-folder: "3.24"
+      default-folder: "3.25"
       default-tags: |
         latest
         ${VERSION_MAJOR}
