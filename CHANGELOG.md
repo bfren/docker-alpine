@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `latest`, `4`, `4.1` and `4.1.0` are now built on Alpine 3.25 instead of 3.24. To stay on 3.24, use the
   `alpine3.24` tags.
+- BusyBox 1.38.0 (was 1.37.0), from bfren-bin build [261205](https://github.com/bfren/busybox/releases/tag/v261205).
+- figlet 2.2.5 and Nushell 0.117.0 are rebuilt on Alpine 3.25 (bfren-bin builds
+  [261205](https://github.com/bfren/figlet/releases/tag/v261205) and
+  [261205](https://github.com/bfren/nushell/releases/tag/v261205)). Their versions are unchanged.
 
 ## [4.0.5] - 2026-12-03
 
