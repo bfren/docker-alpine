@@ -4,13 +4,13 @@
 # STAGE 0: store build information
 #======================================================================================================================
 
-FROM --platform=${BUILDPLATFORM} quay.io/bfren-bin/alpine:3.24.4 AS build
+FROM --platform=${BUILDPLATFORM} quay.io/bfren-bin/alpine:3.25.0 AS build
 ARG TARGETPLATFORM
 
 RUN \
     # save platform and version information to log
     echo "Platform: ${TARGETPLATFORM}" >> /log && \
-    echo "Alpine: 3.24.4" >> /log && \
+    echo "Alpine: 3.25.0" >> /log && \
     echo "Busybox: 1.37.0" >> /log && \
     echo "Nushell: 0.117.0" >> /log
 
@@ -40,7 +40,7 @@ FROM quay.io/bfren-bin/figlet:2.2.5-261125 AS figlet
 # STAGE 4: install bfren platform
 #======================================================================================================================
 
-FROM quay.io/bfren-bin/alpine:3.24.4 AS install
+FROM quay.io/bfren-bin/alpine:3.25.0 AS install
 
 ARG BF_IMAGE
 ARG BF_PUBLISHING

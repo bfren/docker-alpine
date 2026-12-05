@@ -1,7 +1,7 @@
 #!/bin/sh
 
 IMAGE=`cat VERSION`
-ALPINE=${1:-3.24}
+ALPINE=${1:-3.25}
 
 docker buildx build \
     --load \
