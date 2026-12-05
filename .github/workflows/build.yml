@@ -25,6 +25,7 @@ jobs:
         3.22
         3.23
         3.24
+        3.25
       platforms: |
         linux/amd64
         linux/arm/v7
