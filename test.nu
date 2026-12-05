@@ -8,11 +8,12 @@ const alpine_branches = [
     "3.22"
     "3.23"
     "3.24"
+    "3.25"
 ]
 
 # Run test suite for image
 def main [
-    alpine: string = "3.24" # define which Alpine version to use
+    alpine: string = "3.25" # define which Alpine version to use
     --all (-a)              # test all registered versions of Alpine (overrides $alpine)
 ] {
     let branches = if $all { $alpine_branches } else { [$alpine] }

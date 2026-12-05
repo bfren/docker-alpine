@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.1.0] - 2026-12-05
+
+### Added
+
+- Alpine 3.25 (3.25.0), tagged `alpine3.25`, `alpine3.25-4.1` and so on.
+
+### Changed
+
+- `latest`, `4`, `4.1` and `4.1.0` are now built on Alpine 3.25 instead of 3.24. To stay on 3.24, use the
+  `alpine3.24` tags.
+- BusyBox 1.38.0 (was 1.37.0), from bfren-bin build [261205](https://github.com/bfren/busybox/releases/tag/v261205).
+- figlet 2.2.5 and Nushell 0.117.0 are rebuilt on Alpine 3.25 (bfren-bin builds
+  [261205](https://github.com/bfren/figlet/releases/tag/v261205) and
+  [261205](https://github.com/bfren/nushell/releases/tag/v261205)). Their versions are unchanged.
+
 ## [4.0.5] - 2026-12-03
 
 ### Fixed
@@ -103,6 +118,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   user could set a variable such as `PATH` that root scripts then loaded.
 - **Breaking:** `bf env set` must now run as root, because only root can write to the environment store.
 
+[4.1.0]: https://github.com/bfren/docker-alpine/compare/v4.0.5...v4.1.0
 [4.0.5]: https://github.com/bfren/docker-alpine/compare/v4.0.4...v4.0.5
 [4.0.4]: https://github.com/bfren/docker-alpine/compare/v4.0.3...v4.0.4
 [4.0.3]: https://github.com/bfren/docker-alpine/compare/v4.0.2...v4.0.3
