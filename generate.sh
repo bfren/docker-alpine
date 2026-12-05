@@ -4,7 +4,7 @@ set -euo pipefail
 
 docker pull bfren/alpine
 
-BUSYBOX_VERSION="1.37.0"
+BUSYBOX_VERSION="1.38.0"
 BUSYBOX_BUILD="261205"
 FIGLET_VERSION="2.2.5"
 FIGLET_BUILD="261205"

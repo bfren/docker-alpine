@@ -11,7 +11,7 @@ RUN \
     # save platform and version information to log
     echo "Platform: ${TARGETPLATFORM}" >> /log && \
     echo "Alpine: 3.20.10" >> /log && \
-    echo "Busybox: 1.37.0" >> /log && \
+    echo "Busybox: 1.38.0" >> /log && \
     echo "Nushell: 0.117.0" >> /log
 
 
@@ -19,7 +19,7 @@ RUN \
 # STAGE 1: load busybox
 #======================================================================================================================
 
-FROM quay.io/bfren-bin/busybox:1.37.0-261205 AS busybox
+FROM quay.io/bfren-bin/busybox:1.38.0-261205 AS busybox
 
 
 #======================================================================================================================
