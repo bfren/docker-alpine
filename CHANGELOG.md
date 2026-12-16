@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.1.1] - 2026-12-16
+
+### Changed
+
+- Alpine 3.25 is updated to [3.25.1](https://alpinelinux.org/posts/alpine-3.25.1-released/), so the `alpine3.25` tags
+  move to it and it is published as `alpine3.25.1`.
+
+### Security
+
+- BusyBox 1.38.0 is now bfren-bin build [261216](https://github.com/bfren/busybox/releases/tag/v261216), which fixes a
+  use-after-free in `awk` (CVE-2026-38753). This affects the images for every Alpine version.
+
 ## [4.1.0] - 2026-12-05
 
 ### Added
@@ -118,6 +130,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   user could set a variable such as `PATH` that root scripts then loaded.
 - **Breaking:** `bf env set` must now run as root, because only root can write to the environment store.
 
+[4.1.1]: https://github.com/bfren/docker-alpine/compare/v4.1.0...v4.1.1
 [4.1.0]: https://github.com/bfren/docker-alpine/compare/v4.0.5...v4.1.0
 [4.0.5]: https://github.com/bfren/docker-alpine/compare/v4.0.4...v4.0.5
 [4.0.4]: https://github.com/bfren/docker-alpine/compare/v4.0.3...v4.0.4
