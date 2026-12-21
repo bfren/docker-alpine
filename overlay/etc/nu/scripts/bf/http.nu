@@ -27,7 +27,9 @@ export def download [
 export def get_status []: string -> int {
     let url = $in
     try {
-        http get --allow-errors --full --redirect-mode m $url | get status
+        # since Nushell 0.118 a failed connection (e.g. DNS error) with --allow-errors --full returns a null status instead of
+        # throwing an error, so catch does not see it
+        http get --allow-errors --full --redirect-mode m $url | get status | default 400
     } catch {
         400
     }

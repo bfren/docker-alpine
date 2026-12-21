@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.1.2] - 2026-12-21
+
+### Changed
+
+- Nushell is updated to 0.118.0 (build [`261221`](https://github.com/bfren/nushell/releases/tag/v261221)). The `bf`
+  module works as before, but your own Nushell scripts may need changes - see the
+  [Nushell 0.118.0 release notes](https://www.nushell.sh/blog/2026-12-19-nushell_v0_118_0.html). For example,
+  `http get --full --allow-errors` no longer throws an error when it can't connect: it returns a record with an empty
+  `status` and an `error` message, so a `try` / `catch` around it needs to check `status` as well.
+
 ## [4.1.1] - 2026-12-16
 
 ### Changed
@@ -130,6 +140,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   user could set a variable such as `PATH` that root scripts then loaded.
 - **Breaking:** `bf env set` must now run as root, because only root can write to the environment store.
 
+[4.1.2]: https://github.com/bfren/docker-alpine/compare/v4.1.1...v4.1.2
 [4.1.1]: https://github.com/bfren/docker-alpine/compare/v4.1.0...v4.1.1
 [4.1.0]: https://github.com/bfren/docker-alpine/compare/v4.0.5...v4.1.0
 [4.0.5]: https://github.com/bfren/docker-alpine/compare/v4.0.4...v4.0.5
