@@ -12,7 +12,7 @@ RUN \
     echo "Platform: ${TARGETPLATFORM}" >> /log && \
     echo "Alpine: 3.25.1" >> /log && \
     echo "Busybox: 1.38.0" >> /log && \
-    echo "Nushell: 0.117.0" >> /log
+    echo "Nushell: 0.118.0" >> /log
 
 
 #======================================================================================================================
@@ -26,7 +26,7 @@ FROM quay.io/bfren-bin/busybox:1.38.0-261216 AS busybox
 # STAGE 2: load nushell
 #======================================================================================================================
 
-FROM quay.io/bfren-bin/nushell:0.117.0-alpine-261205 AS nushell
+FROM quay.io/bfren-bin/nushell:0.118.0-alpine-261221 AS nushell
 
 
 #======================================================================================================================
@@ -56,7 +56,7 @@ ENV \
     #   1: yes
     BF_UPGRADE_PACKAGES=1 \
     # Nushell version string to check against installed verion after installation
-    NU_VERSION=0.117.0
+    NU_VERSION=0.118.0
 
 RUN \
     # upgrade packages before bfren BusyBox is copied in, in case Alpine's busybox package is upgraded - which would
