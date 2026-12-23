@@ -1,11 +1,12 @@
 use handle.nu
 use write.nu
 
-# Path to the environment variable store
-const env_dir = "/etc/bf/env.d"
-
 # bfren platform prefix for namespacing environment variables
 export const prefix = "BF_"
+
+# Path to the environment variable store - uses BF_ETC so each test can have its own store, because tests run in parallel
+# and envdir fails if a file is deleted while it is reading the directory (bf-withenv must use the same path)
+def env_dir []: nothing -> string { $"(main ETC "/etc/bf")/env.d" }
 
 # Returns the value of an environment variable - if $default_value is not set and the variable does not exist,
 # an error will be thrown
@@ -39,8 +40,11 @@ def add_prefix [key: string]: nothing -> string { $prefix + $key }
 # root scripts load it into their environment (a writable store would let any user set PATH for root) -
 # we do this using the external chmod so the env.nu submodule can be used in ch.nu
 export def apply_perms [
-    dir: string = $env_dir  # Directory to apply permissions to (can be overridden for testing)
-]: nothing -> string { { ^chmod -R a+rX,go-w $dir } | handle -i }
+    dir?: string    # Directory to apply permissions to (default: the environment variable store)
+]: nothing -> string {
+    let use_dir = $dir | default (env_dir)
+    { ^chmod -R a+rX,go-w $use_dir } | handle -i
+}
 
 # Returns true if $key exists in the environment and is equal to 1
 export def check [
@@ -98,7 +102,7 @@ export def --env set [
     load-env {$prefixed: $value}
 
     # create persistence file and apply permissions
-    $value | save --force $"($env_dir)/($prefixed)"
+    $value | save --force $"(env_dir)/($prefixed)"
     apply_perms
 
     # output for debugging purposes
@@ -130,7 +134,7 @@ export def store []: nothing -> string {
     # values can contain newlines (envdir loads the first line)
     let save = {|x: record<key: string, val: string>|
         if $x.key not-in $ignore {
-            $x.val | save --force $"($env_dir)/($x.key)"
+            $x.val | save --force $"(env_dir)/($x.key)"
         }
     }
     ^env -0
@@ -168,7 +172,7 @@ export def --env unset [
     hide-env --ignore-errors $prefixed
 
     # delete persistence file
-    rm --force $"($env_dir)/($prefixed)"
+    rm --force $"(env_dir)/($prefixed)"
 
     # output for debugging purposes
     write debug $"($prefixed) removed." env/unset

@@ -8,54 +8,48 @@ use ../bf/dump.nu *
 #======================================================================================================================
 
 export def find_name__returns_list_of_matching_files [] {
-    let file = mktemp
-    let dir0 = make_temp_dir
-    let dir1 = make_temp_dir
-    let dir2 = make_temp_dir
-    cp $file $dir0
-    cp $file $dir1
-    cp $file $dir2
-    let expect = 4 # the original file in /tmp plus three copies
+    let root = make_temp_dir
+    let name = random chars
+    let paths = ["a" "b/c" "d"] | each {|x| $"($root)/($x)" }
+    mkdir ...$paths
+    $paths | each {|x| "" | save $"($x)/($name)" } | ignore
+    "" | save $"($root)/other"
+    let expect = $paths | each {|x| $"($x)/($name)" }
 
-    let result = find_name "/tmp" ($file | path basename) | length
+    let result = find_name $root $name | sort
 
     assert equal $expect $result
 }
 
 export def find_name__returns_list_of_matching_directories [] {
-    let dir0 = make_temp_dir
-    let dir1 = make_temp_dir
-    let dir2 = make_temp_dir
-    cp -r $dir0 $dir1
-    cp -r $dir0 $dir2
-    let expect = 3
+    let root = make_temp_dir
+    let name = random chars
+    let expect = ["a" "b/c" "d"] | each {|x| $"($root)/($x)/($name)" }
+    mkdir ...$expect $"($root)/other"
 
-    let result = find_name "/tmp" ($dir0 | path basename) "d" | length
+    let result = find_name $root $name "d" | sort
 
     assert equal $expect $result
 }
 
 export def find_name__returns_empty_list_when_no_match [] {
-    let expect = 0
+    let root = make_temp_dir
+    "" | save $"($root)/other"
 
-    let result = find_name "/" (random chars) | length
+    let result = find_name $root (random chars)
 
-    assert equal $expect $result
+    assert equal [] $result
 }
 
 export def find_name__returns_empty_list_when_wrong_directory [] {
-    let file = mktemp
-    let dir0 = make_temp_dir
-    let dir1 = make_temp_dir
-    let dir2 = make_temp_dir
-    cp $file $dir0
-    cp $file $dir1
-    cp $file $dir2
-    let expect = 0
+    let root = make_temp_dir
+    let other = make_temp_dir
+    let name = random chars
+    "" | save $"($root)/($name)"
 
-    let result = find_name "/etc" ($file | path basename) | length
+    let result = find_name $other $name
 
-    assert equal $expect $result
+    assert equal [] $result
 }
 
 
