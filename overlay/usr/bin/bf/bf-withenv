@@ -1,3 +1,4 @@
 #!/bin/sh
 
-exec env -i envdir /etc/bf/env.d "$@"
+# must be the same directory as env_dir in bf/env.nu
+exec env -i envdir "${BF_ETC:-/etc/bf}/env.d" "$@"

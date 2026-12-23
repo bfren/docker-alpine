@@ -176,44 +176,51 @@ export def empty__value_is_not_empty__returns_false [] {
 # store
 #======================================================================================================================
 
-# directory used by store (not exported by env.nu)
-const store_dir = "/etc/bf/env.d"
+# Create a temporary BF_ETC containing an empty store - tests run in parallel, so any test that uses the store needs its own
+def make_etc []: nothing -> string {
+    let etc = mktemp --directory
+    mkdir $"($etc)/env.d"
+    $etc
+}
+
+# Returns the path to a variable in the current test's store
+def stored [key: string]: nothing -> string { $"($env.BF_ETC)/env.d/($key)" }
 
 # path to the env.nu submodule
 const env_nu = path self ../bf/env.nu
 
 export def store__saves_environment_variable [] {
+    $env.BF_ETC = make_etc
     let key = random chars
     let value = random chars
 
     with-env {$key: $value} { store }
-    let result = open --raw $"($store_dir)/($key)"
-    rm --force $"($store_dir)/($key)"
+    let result = open --raw (stored $key)
 
     assert equal $value $result "store does not save environment variable"
 }
 
 export def store__saves_multi_line_value_without_creating_other_variables [] {
+    $env.BF_ETC = make_etc
     let key = random chars
     let fake_key = random chars
     let value = $"first(char newline)($fake_key)=y(char newline)a/b=c(char newline)last"
 
     with-env {$key: $value} { store }
-    let result = open --raw $"($store_dir)/($key)"
-    let fake_saved = $"($store_dir)/($fake_key)" | path exists
-    rm --force $"($store_dir)/($key)"
+    let result = open --raw (stored $key)
+    let fake_saved = (stored $fake_key) | path exists
 
     assert equal $value $result "store does not save multi-line value"
     assert equal false $fake_saved "store saves a line of a multi-line value as a variable"
 }
 
 export def store__does_not_save_nushell_process_variables [] {
+    $env.BF_ETC = make_etc
     let ignored = [ "CURRENT_FILE" "FILE_PWD" "LAST_EXIT_CODE" "NU_VERSION" "PROCESS_PATH" "PWD" "SHLVL" ]
-    $ignored | each {|x| rm --force $"($store_dir)/($x)" }
 
     ^true
     store
-    let result = $ignored | where {|x| $"($store_dir)/($x)" | path exists }
+    let result = $ignored | where {|x| (stored $x) | path exists }
 
     assert equal [] $result "store saves variables set by nu for the current process"
 }
@@ -224,40 +231,41 @@ export def store__does_not_save_nushell_process_variables [] {
 #======================================================================================================================
 
 export def set__saves_to_environment_and_store [] {
+    $env.BF_ETC = make_etc
     let key = random chars
     let value = random chars
     let prefixed = $prefix + $key
 
     set $key $value
     let result_env = $env | get --optional $prefixed
-    let result_file = open --raw $"($store_dir)/($prefixed)"
-    rm --force $"($store_dir)/($prefixed)"
+    let result_file = open --raw (stored $prefixed)
 
     assert equal $value $result_env "set does not add value to environment"
     assert equal $value $result_file "set does not persist value to store"
 }
 
 export def set__with_no_prefix__does_not_add_prefix [] {
+    $env.BF_ETC = make_etc
     let key = random chars
     let value = random chars
 
     set --no-prefix $key $value
     let result_env = $env | get --optional $key
-    let result_file = open --raw $"($store_dir)/($key)"
-    rm --force $"($store_dir)/($key)"
+    let result_file = open --raw (stored $key)
 
     assert equal $value $result_env "set does not add unprefixed value to environment"
     assert equal $value $result_file "set does not persist unprefixed value to store"
 }
 
 export def set__empty_value__unsets_variable [] {
+    $env.BF_ETC = make_etc
     let key = random chars
     let prefixed = $prefix + $key
 
     set $key "value"
     set $key ""
     let result_env = $env | get --optional $prefixed
-    let result_exists = $"($store_dir)/($prefixed)" | path exists
+    let result_exists = (stored $prefixed) | path exists
 
     assert equal null $result_env "set with empty value does not remove value from environment"
     assert equal false $result_exists "set with empty value does not remove value from store"
@@ -269,31 +277,34 @@ export def set__empty_value__unsets_variable [] {
 #======================================================================================================================
 
 export def unset__removes_from_environment_and_store [] {
+    $env.BF_ETC = make_etc
     let key = random chars
     let prefixed = $prefix + $key
 
     set $key "value"
     unset $key
     let result_env = $env | get --optional $prefixed
-    let result_exists = $"($store_dir)/($prefixed)" | path exists
+    let result_exists = (stored $prefixed) | path exists
 
     assert equal null $result_env "unset does not remove value from environment"
     assert equal false $result_exists "unset does not remove value from store"
 }
 
 export def unset__with_no_prefix__does_not_add_prefix [] {
+    $env.BF_ETC = make_etc
     let key = random chars
 
     set --no-prefix $key "value"
     unset --no-prefix $key
     let result_env = $env | get --optional $key
-    let result_exists = $"($store_dir)/($key)" | path exists
+    let result_exists = (stored $key) | path exists
 
     assert equal null $result_env "unset does not remove unprefixed value from environment"
     assert equal false $result_exists "unset does not remove unprefixed value from store"
 }
 
 export def unset__variable_does_not_exist__does_not_error [] {
+    $env.BF_ETC = make_etc
     let key = random chars
 
     unset $key
@@ -307,39 +318,39 @@ export def unset__variable_does_not_exist__does_not_error [] {
 #======================================================================================================================
 
 export def load__loads_stored_variables_into_environment [] {
+    $env.BF_ETC = make_etc
     let key = random chars
     let value = random chars
     let prefixed = $prefix + $key
 
-    $value | save --force $"($store_dir)/($prefixed)"
+    $value | save --force (stored $prefixed)
     load
     let result = $env | get --optional $prefixed
-    rm --force $"($store_dir)/($prefixed)"
 
     assert equal $value $result "load does not load stored variable into environment"
 }
 
 export def load__loads_first_line_of_multi_line_value [] {
+    $env.BF_ETC = make_etc
     let key = random chars
     let value = $"first(char newline)second"
     let prefixed = $prefix + $key
 
-    $value | save --force $"($store_dir)/($prefixed)"
+    $value | save --force (stored $prefixed)
     load
     let result = $env | get --optional $prefixed
-    rm --force $"($store_dir)/($prefixed)"
 
     assert equal "first" $result "load does not load the first line of a stored variable"
 }
 
 export def load__removes_trailing_whitespace [] {
+    $env.BF_ETC = make_etc
     let key = random chars
     let prefixed = $prefix + $key
 
-    $"1 (char newline)" | save --force $"($store_dir)/($prefixed)"
+    $"1 (char newline)" | save --force (stored $prefixed)
     load
     let result = check $key
-    rm --force $"($store_dir)/($prefixed)"
 
     assert equal true $result "load does not remove trailing whitespace from a stored variable"
 }
@@ -379,7 +390,8 @@ export def x_set__without_override__uses_current_file_basename [] {
 }
 
 export def x_set__is_not_persisted_to_store [] {
+    $env.BF_ETC = make_etc
     x_set --override (random chars)
 
-    assert equal false ($"($store_dir)/BF_X" | path exists) "x_set persists BF_X to store"
+    assert equal false (stored BF_X | path exists) "x_set persists BF_X to store"
 }
