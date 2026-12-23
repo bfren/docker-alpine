@@ -3,6 +3,12 @@
 use bf
 
 def main [] {
+    # install packages
+    let pkgs = [
+        "tzdata"
+    ]
+    bf pkg install $pkgs
+
     # link bf-withenv for easier use in shell scripts
     bf write "Creating withenv link."
     ^ln $"/usr/bin/bf/bf-withenv" /bin/withenv
