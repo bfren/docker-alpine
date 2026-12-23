@@ -22,11 +22,13 @@ export def current__returns_contents_of_timezone_file [] {
 # main is only called in ways that change nothing: tests run in parallel, and /etc/localtime is shared
 
 export def main__timezone_is_already_set__does_nothing [] {
-    let before = current
+    # run in a separate process so the message can be captured - it is only written when nothing is changed
+    let tz = current
+    let cmd = $"use /etc/nu/scripts/bf/tz.nu; tz ($tz)"
 
-    tz $before
+    let result = ^$nu.current-exe --no-config-file --commands $cmd | complete
 
-    assert equal $before (current)
+    assert str contains $result.stdout $"Timezone is already ($tz)."
 }
 
 export def main__unknown_timezone__returns_error [] {
