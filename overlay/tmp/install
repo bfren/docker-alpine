@@ -3,7 +3,8 @@
 use bf
 
 def main [] {
-    # install packages
+    # install packages - tzdata stays installed so `bf tz` can set any timezone without network access (it used to be
+    # installed and removed again each time the timezone was set), which adds about 1.5 MB to the image
     let pkgs = [
         "tzdata"
     ]
