@@ -5,6 +5,31 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.1.4] - 2026-12-23
+
+### Fixed
+
+- `bf tz` set the timezone again when it was already set, instead of leaving it alone (since 4.1.3).
+
+## [4.1.3] - 2026-12-23
+
+### Changed
+
+- `tzdata` is now part of the image, so `bf tz` sets any timezone without installing anything - it no longer needs
+  network access. Applications that convert between timezones also work without installing `tzdata` themselves. This
+  adds about 1.5 MB to the image.
+- The saved environment is kept in `$BF_ETC/env.d`. `BF_ETC` is `/etc/bf` in the image, so nothing changes unless you
+  set `BF_ETC` yourself - `bf env` and `withenv` then use the store in that folder.
+
+### Removed
+
+- `bf tz clean`, which removed `tzdata` again after the timezone was set.
+
+### Fixed
+
+- Tests that used the saved environment, or searched `/tmp`, could fail at random when `/test` ran them alongside the
+  others ([#193](https://github.com/bfren/docker-alpine/issues/193)).
+
 ## [4.1.2] - 2026-12-21
 
 ### Changed
@@ -140,6 +165,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   user could set a variable such as `PATH` that root scripts then loaded.
 - **Breaking:** `bf env set` must now run as root, because only root can write to the environment store.
 
+[4.1.4]: https://github.com/bfren/docker-alpine/compare/v4.1.3...v4.1.4
+[4.1.3]: https://github.com/bfren/docker-alpine/compare/v4.1.2...v4.1.3
 [4.1.2]: https://github.com/bfren/docker-alpine/compare/v4.1.1...v4.1.2
 [4.1.1]: https://github.com/bfren/docker-alpine/compare/v4.1.0...v4.1.1
 [4.1.0]: https://github.com/bfren/docker-alpine/compare/v4.0.5...v4.1.0

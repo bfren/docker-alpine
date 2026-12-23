@@ -15,7 +15,7 @@ export def main [
     tz: string  # The name of the timezone to use
 ]: nothing -> nothing {
     # if current timezone is already $tz, do nothing
-    if current == $tz {
+    if (current) == $tz {
         write $"Timezone is already ($tz)." tz
         return
     }
