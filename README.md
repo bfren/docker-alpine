@@ -237,4 +237,4 @@ Structured data, real error handling and modules make installation and start-up 
 
 ## Copyright
 
-> Copyright (c) 2021-2026 [bfren](https://bfren.dev) (unless otherwise stated)
+> Copyright (c) 2021-2027 [bfren](https://bfren.dev) (unless otherwise stated)
