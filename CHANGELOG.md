@@ -5,6 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.1.5] - 2027-01-02
+
+### Changed
+
+- figlet 2.2.5 and Nushell 0.118.0 are rebuilt (bfren-bin builds
+  [270102](https://github.com/bfren/figlet/releases/tag/v270102) and
+  [270102](https://github.com/bfren/nushell/releases/tag/v270102)). The executables are unchanged.
+
+### Security
+
+- BusyBox 1.38.0 is now bfren-bin build [270102](https://github.com/bfren/busybox/releases/tag/v270102), which fixes
+  three vulnerabilities. This affects the images for every Alpine version.
+  - CVE-2025-60876 - header injection in `wget`, which now refuses URLs containing unencoded spaces or control
+    characters.
+  - CVE-2026-124747 - heap overflow in `wget` when resuming an FTP download.
+  - CVE-2026-38755 - unlimited function recursion in `ash`, which now stops with an error when function calls are nested
+    1,000 deep.
+
 ## [4.1.4] - 2026-12-23
 
 ### Fixed
@@ -39,6 +57,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   [Nushell 0.118.0 release notes](https://www.nushell.sh/blog/2026-12-19-nushell_v0_118_0.html). For example,
   `http get --full --allow-errors` no longer throws an error when it can't connect: it returns a record with an empty
   `status` and an `error` message, so a `try` / `catch` around it needs to check `status` as well.
+- The image is about 26 MB bigger (11 MB compressed), because the Nushell 0.118.0 executable is bigger.
 
 ## [4.1.1] - 2026-12-16
 
@@ -165,6 +184,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   user could set a variable such as `PATH` that root scripts then loaded.
 - **Breaking:** `bf env set` must now run as root, because only root can write to the environment store.
 
+[4.1.5]: https://github.com/bfren/docker-alpine/compare/v4.1.4...v4.1.5
 [4.1.4]: https://github.com/bfren/docker-alpine/compare/v4.1.3...v4.1.4
 [4.1.3]: https://github.com/bfren/docker-alpine/compare/v4.1.2...v4.1.3
 [4.1.2]: https://github.com/bfren/docker-alpine/compare/v4.1.1...v4.1.2
